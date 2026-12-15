@@ -1,0 +1,17 @@
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+.btn-primary {
+    background-color: #c58b45;
+    border-color: #c58b45;
+}
+
+.card {
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
