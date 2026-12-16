@@ -1,4 +1,3 @@
-
 :root {
     --primary: #2457a7;
     --primary-dark: #19427f;
@@ -351,3 +350,104 @@ textarea.form-control {
         transform: none;
     }
 }
+
+/* ---- Detail touches ---- */
+::selection { color: var(--dark); background: #c9ddff; }
+
+a:focus-visible,
+button:focus-visible { outline: 3px solid #83a9e8; outline-offset: 3px; }
+
+/* Navbar: soft shadow and underline on links */
+.site-navbar { box-shadow: 0 4px 18px rgba(20,35,62,0.18); }
+
+@media (min-width: 992px) {
+    .site-navbar .nav-link { position: relative; }
+    .site-navbar .nav-link::after {
+        content: "";
+        position: absolute;
+        right: 13px;
+        bottom: 2px;
+        left: 13px;
+        height: 2px;
+        background: #8db7ff;
+        transform: scaleX(0);
+        transition: transform 180ms ease;
+    }
+    .site-navbar .nav-link:hover::after,
+    .site-navbar .nav-link.active::after { transform: scaleX(1); }
+}
+
+/* Hero: faint dot grid, like a seating plan */
+.hero-section { position: relative; }
+.hero-section::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 55%;
+    background-image: radial-gradient(rgba(255,255,255,0.22) 2px, transparent 2px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(90deg, transparent, #000);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000);
+    pointer-events: none;
+}
+.hero-section .container { position: relative; z-index: 1; }
+
+/* Buttons: small lift */
+.btn-brand,
+.btn-outline-brand { transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease; }
+.btn-brand:hover,
+.btn-outline-brand:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(36,87,167,0.25); }
+
+/* Event cards: ticket-style tear line */
+.event-art { border-bottom: 2px dashed rgba(20,35,62,0.22); }
+.art-symbol { transition: transform 180ms ease; }
+.event-card:hover .art-symbol { transform: scale(1.1) rotate(-4deg); }
+.event-details { padding-top: 12px; border-top: 1px solid var(--border); }
+
+/* Contact card and footer accents */
+.contact-card { border-top: 5px solid var(--primary); }
+.site-footer { border-top: 3px solid var(--primary); }
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-brand, .btn-outline-brand, .art-symbol, .site-navbar .nav-link::after { transition: none; }
+    .btn-brand:hover, .btn-outline-brand:hover, .event-card:hover .art-symbol { transform: none; }
+}
+
+/* ---- Bolder look (delete this block to undo) ---- */
+:root { --accent: #ffc857; }
+
+.site-navbar { border-bottom: 4px solid var(--accent); }
+.brand-dot { color: var(--accent); }
+.site-navbar .nav-link::after { background: var(--accent); }
+
+.hero-section {
+    background:
+        radial-gradient(circle at 85% 30%, rgba(255,200,87,0.45), transparent 30%),
+        linear-gradient(120deg, #14233e, #2457a7);
+}
+.hero-section .eyebrow,
+.hero-section h1 span { color: var(--accent); }
+.hero-section .btn-brand {
+    color: var(--dark);
+    background: var(--accent);
+    border-color: var(--accent);
+    border-radius: 50px;
+}
+
+#events, .contact-page { background: #eaf1ff; }
+
+.event-card { border: 2px solid var(--dark); box-shadow: 8px 8px 0 var(--dark); }
+.event-card:hover { box-shadow: 12px 12px 0 var(--accent); }
+.event-art { border-bottom: 3px dashed var(--dark); }
+.art-blue { background: #9fc2ff; }
+.art-orange { background: #ffc78f; }
+.art-green { background: #9fdcbc; }
+
+.btn-outline-brand { color: #fff; background: var(--primary); border-radius: 50px; }
+
+.about-section { color: #fff; background: var(--dark); }
+.about-section .eyebrow,
+.about-section .text-link { color: var(--accent); }
+.about-section .about-copy { color: rgba(255,255,255,0.82); }
+
+.contact-card { border-top: 10px solid var(--accent); box-shadow: 10px 10px 0 var(--dark); }
+.site-footer { border-top: 6px solid var(--accent); }
